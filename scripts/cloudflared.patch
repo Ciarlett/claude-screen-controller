@@ -1,0 +1,14 @@
+--- a/retry/backoffhandler.go
++++ b/retry/backoffhandler.go
+@@ -166,6 +166,11 @@
+ }
+ 
+ func exponentialBackoffDuration(baseTime time.Duration, retries uint) time.Duration {
++	// Modified for Claude Screen Controller: never wait more than 32x the base time,
++	// so a phone that was offline for hours reconnects quickly.
++	if retries > 5 {
++		retries = 5
++	}
+ 	if baseTime <= 0 {
+ 		baseTime = DefaultBaseTime
+ 	}

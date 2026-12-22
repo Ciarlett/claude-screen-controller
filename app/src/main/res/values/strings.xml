@@ -1,0 +1,9 @@
+<resources>
+    <string name="servizio">Permette a Claude di leggere lo schermo, toccare, scorrere e scrivere al posto tuo, solo quando il controllo è acceso. Le app bloccate e i campi password restano esclusi.</string>
+    <string name="servizio_breve">Claude usa il telefono quando lo decidi tu</string>
+    <style name="Theme.App" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowBackground">@color/sfondo</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+</resources>
