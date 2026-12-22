@@ -1,19 +1,67 @@
-# Claude Screen Controller
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/copertina-scura.svg">
+  <img src="docs/copertina.svg" alt="Claude Screen Controller. Il tuo telefono Android, usato da Claude via MCP.">
+</picture>
 
-App Android che permette a Claude di usare il tuo telefono: legge lo schermo, tocca, scrive, apre le app. Si collega come connettore MCP e funziona solo quando la accendi tu.
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-11%2B-B9532F" alt="Android 11 o più recente">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-MIT-B9532F" alt="Licenza MIT"></a>
+</p>
 
-**L'app e il codice arrivano a breve in questa pagina.** Android 11 o più recente, telefoni a 64 bit (arm64)
+<p align="center">
+  <a href="https://github.com/Ciarlett/claude-screen-controller/releases"><b>Scarica l'app</b></a> ·
+  <a href="#come-si-usa">Come si usa</a> ·
+  <a href="#protezioni">Protezioni</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
+Chiedi a Claude "apri le mappe e cerca la strada per casa" e lui lo fa: legge lo schermo, tocca, scrive e apre le app al posto tuo. Il server MCP gira dentro il telefono, e funziona solo quando lo accendi tu.
+
+> [!NOTE]
 > Progetto personale e indipendente. Non è un'app di Anthropic, che non l'ha approvata né sponsorizzata. "Claude" è un marchio di Anthropic.
+
+![Schermata principale, approvazione con numero ed elenco dei permessi](docs/schermate.svg)
+
+## Prima di installarla
+
+> [!WARNING]
+> Questa app dà a un'intelligenza artificiale un controllo ampio sul telefono. È sperimentale ed è stata provata su un solo telefono.
+
+- Claude può sbagliare: guarda cosa fa e premi **Ferma** se qualcosa non va.
+- Ciò che legge sullo schermo arriva a Claude e passa dal tunnel di Cloudflare o di ngrok.
+- Messaggi e pagine web possono contenere testi scritti per ingannare un'IA. Chiudi ciò che non vuoi far leggere.
+
+## Come si usa
+
+1. Scarica l'APK dalle [release](https://github.com/Ciarlett/claude-screen-controller/releases) e installalo. Serve un telefono a 64 bit (arm64). Play Protect può mostrare un avviso, perché l'app chiede permessi molto forti.
+2. Premi **Accendi** e completa le voci in "Da completare".
+3. Premi **Copia indirizzo** e aggiungilo su claude.ai come connettore personalizzato.
+4. Nell'app approva solo se vedi lo stesso numero mostrato dalla pagina di Claude.
+
+<details>
+<summary>"Controllo dello schermo" è grigio</summary>
+
+Impostazioni → App → Claude Screen Controller → ⋮ → **Consenti impostazioni con limitazioni**. Poi torna nell'app e riprova.
+</details>
+
+<details>
+<summary>L'indirizzo cambia</summary>
+
+Quello temporaneo cambia se l'app si chiude o il telefono si riavvia. In **Indirizzo** scegli **Fisso** e incolla la chiave di un account ngrok gratuito: resta sempre uguale.
+</details>
 
 ## Cosa può fare
 
 | | |
 |---|---|
-| Schermo | leggere, screenshot, toccare, scorrere, scrivere, tasti di sistema |
-| App | elencarle, aprirle, aprire link |
-| Telefono | notifiche, volume, luminosità, torcia, Non disturbare, appunti, posizione |
-| Dati | contatti, calendario, SMS, chiamate, file |
+| **Schermo** | leggere, screenshot, toccare, scorrere, scrivere, tasti di sistema |
+| **App** | elencarle, aprirle, aprire link |
+| **Telefono** | notifiche, volume, luminosità, torcia, Non disturbare, appunti, posizione |
+| **Dati** | contatti, calendario, SMS, chiamate, file |
+
+- **Più passi in una richiesta.** Con `run_steps` Claude può aprire un'app, trovare una chat, controllare il nome e scrivere, tutto in una volta.
+- **Tocca per nome.** Se due elementi hanno lo stesso testo si ferma, invece di indovinare.
+- **Si vede sempre.** Mentre Claude lavora, un bagliore scorre lungo i bordi dello schermo.
 
 ## Protezioni
 
@@ -21,10 +69,41 @@ App Android che permette a Claude di usare il tuo telefono: legge lo schermo, to
 - **Spegni** è sempre nelle notifiche e ferma subito ogni azione.
 - Le app di banche, pagamenti e password riconosciute dal nome sono bloccate. L'elenco non è completo: controllalo.
 - I campi password sono nascosti. I codici usa e getta vengono coperti nel testo letto, **non negli screenshot**.
-- SMS, chiamate e file da sovrascrivere chiedono conferma sul telefono. I messaggi inviati toccando lo schermo di altre app, come WhatsApp, no.
+- SMS, chiamate e file da sovrascrivere chiedono conferma sul telefono. I messaggi inviati toccando lo schermo di altre app, come WhatsApp, **no**.
 
-## Da sapere
+Hai trovato un problema di sicurezza? Leggi [SECURITY.md](SECURITY.md).
 
-- Claude può sbagliare: guarda cosa fa e premi **Ferma** se qualcosa non va.
-- Ciò che Claude legge sullo schermo arriva a Claude e passa dal tunnel di Cloudflare o di ngrok.
-- È una versione sperimentale, provata su un solo telefono.
+## Come funziona
+
+```mermaid
+flowchart LR
+  C[Claude] -- HTTPS --> T[Tunnel<br>Cloudflare o ngrok]
+  subgraph Telefono
+    T --> S[Server MCP<br>e accessi]
+    S --> G{Accesa?<br>App permessa?}
+    G --> A[Servizio di<br>accessibilità]
+    G --> D[Funzioni<br>del telefono]
+  end
+```
+
+## Compilare
+
+Servono Android SDK 35 con NDK, JDK 17, Go e Gradle 8.14.
+
+```bash
+git clone https://github.com/Ciarlett/claude-screen-controller
+cd claude-screen-controller
+ANDROID_NDK_HOME=/percorso/ndk bash scripts/prepara.sh   # compila i tunnel e scarica il carattere
+gradle :app:assembleDebug
+```
+
+Come è organizzato il codice e come si fanno le prove: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licenza
+
+Il codice è distribuito con licenza [MIT](LICENSE). L'app include programmi di altri, ognuno con la sua licenza:
+
+- [cloudflared](https://github.com/cloudflare/cloudflared) (Apache 2.0), con [una piccola modifica](scripts/cloudflared.patch) per riconnettersi più in fretta
+- [ngrok-go](https://github.com/ngrok/ngrok-go), icone [Lucide](https://lucide.dev), carattere [Source Serif 4](https://github.com/adobe-fonts/source-serif)
+
+I testi completi sono in [`licenze.txt`](app/src/main/assets/licenze.txt).
