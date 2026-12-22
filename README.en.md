@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/copertina-scura.svg">
-  <img src="docs/copertina.svg" alt="Claude Screen Controller">
-</picture>
+<p align="center"><img src="docs/copertina.svg" alt="Claude Screen Controller: Claude finds the way home in the phone's maps app, one step at a time" width="100%"></p>
 
 <p align="center"><a href="https://github.com/Ciarlett/claude-screen-controller/releases"><b>Download</b></a> · <a href="README.md">Italiano</a></p>
 
@@ -23,6 +20,10 @@ An Android app that lets Claude use your phone: it reads the screen, taps, types
 4. Approve in the app only if the number matches the one on the page Claude opened.
 
 The default address changes when the app closes or the phone restarts. For a fixed one, choose **Fisso** under **Indirizzo** and paste a free ngrok key.
+
+## How it works
+
+![Claude goes through the tunnel, the phone asks for your approval and then acts](docs/flusso.en.svg)
 
 ## Safety
 

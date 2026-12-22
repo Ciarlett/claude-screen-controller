@@ -1,11 +1,9 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/copertina-scura.svg">
-  <img src="docs/copertina.svg" alt="Claude Screen Controller. Il tuo telefono Android, usato da Claude via MCP.">
-</picture>
+<p align="center"><img src="docs/copertina.svg" alt="Claude Screen Controller: Claude cerca la strada di casa sulle mappe del telefono, un passo dopo l'altro" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-11%2B-B9532F" alt="Android 11 o più recente">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-MIT-B9532F" alt="Licenza MIT"></a>
+  <img src="https://img.shields.io/badge/Android-11%2B-FF6B35?style=for-the-badge&labelColor=0B0908" alt="Android 11 o più recente">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-MIT-FF6B35?style=for-the-badge&labelColor=0B0908" alt="Licenza MIT"></a>
+  <img src="https://img.shields.io/badge/strumenti-29-FF6B35?style=for-the-badge&labelColor=0B0908" alt="29 strumenti">
 </p>
 
 <p align="center">
@@ -75,16 +73,9 @@ Hai trovato un problema di sicurezza? Leggi [SECURITY.md](SECURITY.md).
 
 ## Come funziona
 
-```mermaid
-flowchart LR
-  C[Claude] -- HTTPS --> T[Tunnel<br>Cloudflare o ngrok]
-  subgraph Telefono
-    T --> S[Server MCP<br>e accessi]
-    S --> G{Accesa?<br>App permessa?}
-    G --> A[Servizio di<br>accessibilità]
-    G --> D[Funzioni<br>del telefono]
-  end
-```
+![Claude passa dal tunnel, il telefono chiede la tua approvazione e poi esegue](docs/flusso.svg)
+
+Il server gira dentro l'app: non c'è nessun altro computer da installare. Prima di ogni azione l'app controlla di essere accesa e che l'app sullo schermo non sia bloccata.
 
 ## Compilare
 
