@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ciarlett
+// SPDX-License-Identifier: AGPL-3.0-only
+
 package it.vale.screencontroller
 
 /** What Claude may never touch or see, and the clean-up of text before it leaves the phone. */

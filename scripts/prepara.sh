@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Ciarlett
+# SPDX-License-Identifier: AGPL-3.0-only
+#
 # Prepara i file che non stanno nel repository: i due tunnel, compilati dai sorgenti, e il carattere.
 # Serve Go e l'Android NDK. Uso: ANDROID_NDK_HOME=/percorso/ndk scripts/prepara.sh
 set -euo pipefail

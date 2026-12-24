@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ciarlett
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // Opens a fixed-address ngrok tunnel to the local server of the app.
 // Usage: NGROK_AUTHTOKEN=... fisso http://127.0.0.1:PORT
 package main

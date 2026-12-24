@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Ciarlett
+// SPDX-License-Identifier: AGPL-3.0-only
+
 module fisso
 
 go 1.27.5

@@ -1,3 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Ciarlett
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
 <resources>
     <string name="servizio">Permette a Claude di leggere lo schermo, toccare, scorrere e scrivere al posto tuo, solo quando il controllo è acceso. Le app bloccate e i campi password restano esclusi.</string>
     <string name="servizio_breve">Claude usa il telefono quando lo decidi tu</string>
