@@ -36,7 +36,7 @@ h3{font-size:clamp(24px,2.3vw,32px);font-weight:650;letter-spacing:-.028em;line-
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 
 nav{position:fixed;z-index:20;inset:0 0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(11,7,6,.9);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);font-size:15px}
-nav a{text-decoration:none}nav .lg{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}nav img{width:28px;height:28px;border-radius:8px}
+nav a{text-decoration:none}nav .lg{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}nav .lo{width:28px;height:28px;border-radius:8px;flex:none}
 nav div{display:flex;align-items:center;gap:26px}nav div a:not(.btn){color:#D9CBC4;padding:10px 0}nav div a:hover{color:#fff}
 nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 
@@ -141,7 +141,7 @@ html:not(.js) #stage,html:not(.js) .pin{height:auto;min-height:100svh}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<nav aria-label="Principale"><a class="lg" href="#stage"><img src="logo.svg" alt="">Claude Screen Controller</a><div><a href="#cosa">Cosa fa</a><a href="#sicurezza">Sicurezza</a><a href="#come">Come si usa</a><a href="https://github.com/Ciarlett/claude-screen-controller">GitHub</a><a class="btn dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk">Scarica</a></div></nav>
+<nav aria-label="Principale"><a class="lg" href="#stage"><svg class="lo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CF6A43"/><stop offset="1" stop-color="#A8431F"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#g)"/><g fill="none" stroke="#FAF8F3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M168 92V64a18 18 0 0 0-18-18H84a18 18 0 0 0-18 18v128a18 18 0 0 0 18 18h28"/><path d="M106 70h22"/><path fill="#FAF8F3" d="M126 124l72 30-31 12-12 31z"/></g></svg>Claude Screen Controller</a><div><a href="#cosa">Cosa fa</a><a href="#sicurezza">Sicurezza</a><a href="#come">Come si usa</a><a href="https://github.com/Ciarlett/claude-screen-controller">GitHub</a><a class="btn dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk">Scarica</a></div></nav>
 
 <header id="stage"><div class="pin">
  <canvas id="fx" aria-hidden="true"></canvas>
