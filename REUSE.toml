@@ -1,0 +1,26 @@
+version = 1
+
+# File che non possono contenere un commento, o dove darebbe fastidio.
+[[annotations]]
+path = ["**/*.md", ".github/**", "app/src/main/assets/tools.json", "docs/logo.svg", "docs/copertina.svg", "docs/copertina-scura.svg", "docs/flusso.svg", "docs/flusso.en.svg", "tunnel-fisso/go.sum", "test-e2e/e2e.mjs", "REUSE.toml"]
+SPDX-FileCopyrightText = "2026 Ciarlett"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# Contiene icone di Lucide, in parte derivate da Feather.
+[[annotations]]
+path = "docs/schermate.svg"
+SPDX-FileCopyrightText = ["2026 Ciarlett", "2026 Lucide Icons and Contributors", "2013-present Cole Bemis"]
+SPDX-License-Identifier = "AGPL-3.0-only AND ISC AND MIT"
+
+# Modifica a cloudflared: resta con la licenza dell'originale.
+[[annotations]]
+path = "scripts/cloudflared.patch"
+SPDX-FileCopyrightText = ["Cloudflare, Inc.", "2026 Ciarlett"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Raccolta dei testi di licenza di altri, riportati senza modifiche.
+[[annotations]]
+path = "app/src/main/assets/licenze*.txt"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Ciarlett", "Autori dei singoli componenti, indicati nel file"]
+SPDX-License-Identifier = "AGPL-3.0-only AND Apache-2.0 AND MIT AND ISC AND BSD-2-Clause AND BSD-3-Clause AND OFL-1.1"

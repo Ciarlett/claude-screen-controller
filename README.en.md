@@ -43,4 +43,10 @@ ANDROID_NDK_HOME=/path/to/ndk bash scripts/prepara.sh   # builds the tunnels, do
 gradle :app:assembleDebug
 ```
 
-Released under the [MIT license](LICENSE). Bundled third-party software keeps its own [licenses](app/src/main/assets/licenze.txt).
+## License
+
+Copyright © 2026 Ciarlett.
+
+Free software under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`), with no warranty. If you distribute it, modified or not, you must also provide the source code under the same license. If you modify it and others use it over a network, you must offer them the source too. Version 2.1 and code published before 25 December 2026 also remain available under the MIT license they were released with.
+
+Bundled third-party software keeps its own [licenses](app/src/main/assets/licenze.txt); the libraries inside the two tunnels are listed in [part 1](app/src/main/assets/licenze-terzi-1.txt) and [part 2](app/src/main/assets/licenze-terzi-2.txt).

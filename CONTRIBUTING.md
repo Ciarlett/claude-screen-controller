@@ -44,3 +44,14 @@ Tocchi, gesti e screenshot vanno provati su un telefono vero.
 ## APK firmato
 
 Crea `firma.properties` nella cartella principale, con `file=`, `password=` e `alias=`, poi esegui `gradle :app:assembleRelease`. Il file e il keystore sono esclusi da Git: non pubblicarli.
+
+## Licenza dei contributi
+
+Il progetto usa la licenza [AGPL-3.0](LICENSE) (`AGPL-3.0-only`). Inviando una modifica accetti di distribuirla con la stessa licenza, e resti titolare del tuo copyright. All'inizio dei file nuovi aggiungi:
+
+```
+SPDX-FileCopyrightText: 2026 Il tuo nome
+SPDX-License-Identifier: AGPL-3.0-only
+```
+
+Se riusi codice di altri, mantieni il loro copyright e controlla che la licenza sia compatibile con l'AGPL-3.0.

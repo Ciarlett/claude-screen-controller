@@ -1,5 +1,10 @@
 # Novità
 
+## Non ancora pubblicato
+
+- La licenza del codice passa da MIT ad AGPL-3.0
+- Aggiunte le licenze complete delle librerie incluse nei due tunnel
+
 ## 2.1 · 22 dicembre 2026
 
 - Più passi in una sola richiesta con `run_steps`

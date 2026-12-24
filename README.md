@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-11%2B-FF6B35?style=for-the-badge&labelColor=0B0908" alt="Android 11 o più recente">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-MIT-FF6B35?style=for-the-badge&labelColor=0B0908" alt="Licenza MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-AGPL--3.0-FF6B35?style=for-the-badge&labelColor=0B0908" alt="Licenza AGPL-3.0"></a>
   <img src="https://img.shields.io/badge/strumenti-29-FF6B35?style=for-the-badge&labelColor=0B0908" alt="29 strumenti">
 </p>
 
@@ -92,9 +92,20 @@ Come è organizzato il codice e come si fanno le prove: [CONTRIBUTING.md](CONTRI
 
 ## Licenza
 
-Il codice è distribuito con licenza [MIT](LICENSE). L'app include programmi di altri, ognuno con la sua licenza:
+Copyright © 2026 Ciarlett.
 
-- [cloudflared](https://github.com/cloudflare/cloudflared) (Apache 2.0), con [una piccola modifica](scripts/cloudflared.patch) per riconnettersi più in fretta
-- [ngrok-go](https://github.com/ngrok/ngrok-go), icone [Lucide](https://lucide.dev), carattere [Source Serif 4](https://github.com/adobe-fonts/source-serif)
+Claude Screen Controller è software libero, distribuito con la [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`), senza alcuna garanzia. Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, anche a pagamento. Se distribuisci una versione, modificata o no, devi fornire anche il codice sorgente con la stessa licenza. Se la modifichi e altri la usano attraverso una rete, devi offrire il sorgente anche a loro.
 
-I testi completi sono in [`licenze.txt`](app/src/main/assets/licenze.txt).
+La versione 2.1 e il codice pubblicato prima del 25 dicembre 2026 restano disponibili anche con la licenza MIT con cui erano usciti.
+
+L'app include programmi di altri, ognuno con la sua licenza e il suo copyright:
+
+| Componente | Licenza |
+|---|---|
+| [cloudflared](https://github.com/cloudflare/cloudflared), con [una piccola modifica](scripts/cloudflared.patch) per riconnettersi più in fretta | Apache 2.0 |
+| [ngrok-go](https://github.com/ngrok/ngrok-go) | MIT |
+| AndroidX, Jetpack Compose, Kotlin | Apache 2.0 |
+| Icone [Lucide](https://lucide.dev), in parte da Feather | ISC, MIT |
+| Carattere [Source Serif 4](https://github.com/adobe-fonts/source-serif) | OFL 1.1 |
+
+I testi completi, comprese le librerie usate dai due tunnel, sono in [`licenze.txt`](app/src/main/assets/licenze.txt), [`licenze-terzi-1.txt`](app/src/main/assets/licenze-terzi-1.txt) e [`licenze-terzi-2.txt`](app/src/main/assets/licenze-terzi-2.txt). Ogni file indica la propria licenza con un identificatore [SPDX](https://spdx.dev), oppure in [`REUSE.toml`](REUSE.toml).
