@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Screen Controller</title>
+<meta name="description" content="App Android gratuita e open source: Claude legge lo schermo, tocca, scrive e apre le app al posto tuo, tramite MCP.">
+<meta property="og:title" content="Claude Screen Controller">
+<meta property="og:description" content="Claude usa il tuo telefono Android. Gratis e open source.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FF6B35">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF6B35;--k:#140D0A;--w:#fff;--soft:#FFE3D8;--mut:#5E514B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--w);color:var(--k);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(42px,7.2vw,84px);line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+.b{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1160px;margin:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+
+.hero{background:var(--o);padding:20px max(5vw,20px) 0;overflow:clip}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700}
+nav div{display:flex;gap:20px}
+nav a{text-decoration:none;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;border-radius:9px}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end}
+.say{align-self:center;padding:48px 0 72px}
+.say p{font-size:clamp(18px,2vw,22px);line-height:1.45;margin-top:22px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:16px;font-weight:700;font-size:18px;text-decoration:none;background:var(--k);color:var(--w)}
+.btn:hover{background:#2c1e18}
+.btn.alt{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+.btn.alt:hover{background:rgba(20,13,10,.1)}
+.meta{font-size:15px!important;margin-top:16px!important;font-weight:500}
+#ios{display:none;background:var(--k);color:var(--w);border-radius:14px;padding:14px 18px;font-size:16px;margin-top:20px}
+
+.ph{width:min(100%,330px);margin:0 auto -90px;background:var(--k);border-radius:46px;padding:11px;box-shadow:22px 26px 0 #DB4E1C}
+.sc{position:relative;border-radius:36px;background:#FFF8F4;height:600px;overflow:hidden;padding:54px 20px 0}
+.sc::before{content:"";position:absolute;inset:0;border-radius:36px;box-shadow:inset 0 0 26px 5px #FF6B35,inset 0 0 0 3px #FF8A5E;animation:gl 3s ease-in-out infinite;pointer-events:none}
+@keyframes gl{50%{opacity:.45}}
+.sc i{position:absolute;top:14px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--k)}
+.ask{background:var(--k);color:var(--w);border-radius:20px 20px 5px 20px;padding:13px 16px;font-size:16px;line-height:1.4;margin-left:26px}
+.st{list-style:none;padding:0;margin-top:24px;display:grid;gap:10px}
+.st li{display:flex;align-items:center;gap:12px;background:var(--w);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:500;box-shadow:0 2px 0 #F3DCD1;animation:in 9s infinite both;animation-delay:calc(var(--n)*.9s)}
+.st svg{flex:none}
+@keyframes in{0%{opacity:0;transform:translateY(10px)}5%,90%{opacity:1;transform:none}100%{opacity:0}}
+
+.dark{background:var(--k);color:var(--w)}
+.can{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:44px}
+.can svg{color:var(--o);margin-bottom:14px}
+.can p{color:#D9CAC2;margin-top:6px;font-size:16px}
+.shot{margin-top:44px;border-radius:24px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.how ol{list-style:none;padding:0;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:22px 0;border-top:2px solid var(--k)}
+.how li::before{content:counter(s);font-size:34px;font-weight:800;line-height:1;color:#D9470F}
+.how li p{color:var(--mut);margin-top:4px}
+details{margin-top:20px;border-radius:14px;background:var(--soft);padding:4px 18px}
+summary{cursor:pointer;font-weight:700;padding:12px 0}
+details p{padding-bottom:14px}
+
+.safe{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:40px}
+.two ul{padding-left:20px;margin-top:14px;display:grid;gap:12px}
+.two li::marker{color:#D9470F}
+
+.end{background:var(--o)}
+.end .cta{margin-top:28px}
+.sha{margin-top:26px;font-size:14px;overflow-wrap:anywhere;max-width:70ch}
+footer{background:var(--k);color:#D9CAC2;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{max-width:58ch}
+footer div div{display:flex;flex-wrap:wrap;gap:20px}
+@media(max-width:860px){
+ .top,.how,.two{grid-template-columns:minmax(0,1fr)}
+ .can{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .say{padding:44px 0 8px}
+ .ph{margin-bottom:-190px;margin-top:20px}
+}
+@media(max-width:600px){.shot{overflow-x:auto;border-radius:16px}.shot img{width:860px;max-width:none}}
+@media(max-width:520px){.can{grid-template-columns:minmax(0,1fr);gap:28px}.btn{width:100%}nav .h{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <nav aria-label="Principale"><a class="logo" href="#"><img src="logo.svg" alt="">Claude Screen Controller</a>
+ <div><a class="h" href="#come">Come si usa</a><a class="h" href="#sicurezza">Sicurezza</a><a href="https://github.com/Ciarlett/claude-screen-controller">GitHub</a></div></nav>
+ <div class="top">
+  <div class="say">
+   <h1>Claude usa il tuo telefono.</h1>
+   <p>Chiedi una cosa e lui la fa: legge lo schermo, tocca, scrive e apre le app al posto tuo. Gratis e open source, funziona con MCP.</p>
+   <div class="cta">
+    <a class="btn dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Scarica per Android</a>
+    <a class="btn alt" href="https://github.com/Ciarlett/claude-screen-controller">Guarda il codice</a>
+   </div>
+   <p class="meta"><span id="ver">Versione 2.1 · 34 MB</span> · Android 11 o più recente, 64 bit</p>
+   <p id="ios">Sei su un iPhone: l'app funziona solo su Android. Apri questa pagina dal telefono Android per installarla.</p>
+  </div>
+  <div class="ph" role="img" aria-label="Esempio: chiedi a Claude la strada per casa e lui apre le mappe, scrive e avvia il percorso"><div class="sc" aria-hidden="true"><i></i>
+   <p class="ask">Apri le mappe e cerca la strada per casa</p>
+   <ul class="st" id="st"></ul>
+  </div></div>
+ </div>
+</div></header>
+
+<main>
+<section class="b dark"><div class="in">
+ <h2>Quello che fai con un dito, lo può fare lui</h2>
+ <div class="can" id="can"></div>
+ <div class="shot"><img src="schermate.svg" alt="Tre schermate dell'app: principale, approvazione con numero ed elenco dei permessi" loading="lazy"></div>
+</div></section>
+
+<section class="b" id="come"><div class="in how">
+ <div><h2>Pronto in quattro passi</h2>
+  <details><summary>"Controllo dello schermo" è grigio?</summary><p>Vai in Impostazioni → App → Claude Screen Controller → ⋮ → Consenti impostazioni con limitazioni. Poi torna nell'app e riprova.</p></details>
+  <details><summary>L'indirizzo cambia ogni volta?</summary><p>Quello temporaneo cambia se l'app si chiude o il telefono si riavvia. In Indirizzo scegli Fisso e incolla la chiave di un account ngrok gratuito.</p></details>
+ </div>
+ <ol>
+  <li><div><h3>Scarica e installa l'APK</h3><p>Play Protect può mostrare un avviso, perché l'app chiede permessi molto forti.</p></div></li>
+  <li><div><h3>Premi Accendi</h3><p>Completa le voci in "Da completare". Il server gira dentro il telefono: non serve un computer.</p></div></li>
+  <li><div><h3>Copia l'indirizzo su Claude</h3><p>Su claude.ai aggiungilo come connettore personalizzato.</p></div></li>
+  <li><div><h3>Controlla il numero e approva</h3><p>Approva solo se nell'app vedi lo stesso numero mostrato dalla pagina di Claude.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="b safe" id="sicurezza"><div class="in">
+ <h2>Leggi qui prima di installarla</h2>
+ <div class="two">
+  <div><h3>Cosa ti protegge</h3><ul>
+   <li>Ogni accesso va approvato a mano nell'app e si può revocare.</li>
+   <li>Spegni è sempre nelle notifiche e ferma subito tutto.</li>
+   <li>Mentre Claude lavora, un bagliore scorre lungo i bordi dello schermo.</li>
+   <li>Le app di banche, pagamenti e password riconosciute dal nome sono bloccate.</li>
+   <li>SMS, chiamate e file da sovrascrivere chiedono conferma sul telefono.</li>
+  </ul></div>
+  <div><h3>Cosa devi sapere</h3><ul>
+   <li>È sperimentale ed è stata provata su un solo telefono. Claude può sbagliare: guarda cosa fa.</li>
+   <li>Ciò che legge sullo schermo arriva a Claude e passa dal tunnel di Cloudflare o di ngrok.</li>
+   <li>Messaggi e pagine web possono contenere testi scritti per ingannare un'IA.</li>
+   <li>L'elenco delle app bloccate non è completo: controllalo tu.</li>
+   <li>I messaggi inviati toccando altre app, come WhatsApp, non chiedono conferma. I codici usa e getta si possono vedere negli screenshot.</li>
+   <li>Alcuni siti e app vietano l'uso automatico e possono bloccare il tuo account.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="b end"><div class="in">
+ <h2>Provala sul tuo Android</h2>
+ <div class="cta"><a class="btn dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk">Scarica l'APK</a><a class="btn alt" href="https://github.com/Ciarlett/claude-screen-controller/issues">Segnala un problema</a></div>
+ <p class="sha">Per verificare il file, SHA-256: <span id="sha">e5d16c1e8cb8c4c6db4185d77e075b8c17f1845fbfe1bd89d2342c3044810aa6</span></p>
+</div></section>
+</main>
+
+<footer class="b" style="padding-block:40px"><div class="in">
+ <p>Progetto personale e indipendente. Non è un'app di Anthropic, che non l'ha approvata né sponsorizzata. "Claude" è un marchio di Anthropic.</p>
+ <div><a href="https://github.com/Ciarlett/claude-screen-controller/blob/main/LICENSE">Licenza MIT</a><a href="https://github.com/Ciarlett/claude-screen-controller/blob/main/README.en.md">English</a><a href="https://github.com/Ciarlett/claude-screen-controller/blob/main/SECURITY.md">Sicurezza</a></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ic=(d,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+$('st').innerHTML=['Apro Mappe','Tocco la barra di ricerca','Scrivo "casa"','Scelgo il primo risultato','Avvio il percorso'].map((t,n)=>`<li style="--n:${n}"><span style="color:#D9470F;display:flex">${ic('<path d="m5 13 4 4L19 7"/>')}</span>${t}</li>`).join('');
+$('can').innerHTML=[
+['<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>','Schermo','Legge, tocca, scorre, scrive e fa screenshot.'],
+['<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>','App','Le trova, le apre e apre i link.'],
+['<path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/>','Telefono','Notifiche, volume, luminosità, torcia, posizione.'],
+['<path d="M4 5h16v11H9l-5 4z"/>','Dati','Contatti, calendario, SMS, chiamate e file.']
+].map(([d,t,p])=>`<div>${ic(d,34)}<h3>${t}</h3><p>${p}</p></div>`).join('');
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))$('ios').style.display='block';
+fetch('https://api.github.com/repos/Ciarlett/claude-screen-controller/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+ const a=(r.assets||[]).find(x=>x.name.endsWith('.apk'));
+ if(!a||!a.browser_download_url.startsWith('https://github.com/Ciarlett/'))return;
+ document.querySelectorAll('.dl').forEach(e=>e.href=a.browser_download_url);
+ $('ver').textContent=`Versione ${r.tag_name.replace(/^v/,'')} · ${Math.round(a.size/1e6)} MB`;
+ if(a.digest)$('sha').textContent=a.digest.replace('sha256:','');
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
