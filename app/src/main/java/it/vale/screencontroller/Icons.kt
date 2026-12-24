@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Ciarlett
+// SPDX-FileCopyrightText: 2026 Lucide Icons and Contributors
+// SPDX-FileCopyrightText: 2013-present Cole Bemis
+// SPDX-License-Identifier: AGPL-3.0-only AND ISC AND MIT
+
 package it.vale.screencontroller
 
 import androidx.compose.ui.graphics.Color
