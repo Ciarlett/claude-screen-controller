@@ -1,3 +1,15 @@
+CLAUDE SCREEN CONTROLLER
+Copyright (C) 2026 Ciarlett
+
+Questo programma è software libero: puoi ridistribuirlo e modificarlo secondo i termini della GNU Affero General Public License, versione 3, pubblicata dalla Free Software Foundation.
+
+È distribuito SENZA ALCUNA GARANZIA, nemmeno quella implicita di commerciabilità o idoneità a uno scopo particolare. Il testo completo della licenza è nel file LICENSE del progetto e su https://www.gnu.org/licenses/agpl-3.0.txt
+
+Codice sorgente: https://github.com/Ciarlett/claude-screen-controller
+
+COMPONENTI DI TERZE PARTI
+Restano coperti dalle licenze riportate qui sotto. Quelle delle librerie usate dai due tunnel sono in licenze-terzi-1.txt e licenze-terzi-2.txt, dentro l'app e nel progetto.
+
 CLOUDFLARED (modificato: attesa massima tra i tentativi di riconnessione)
 
                                  Apache License
