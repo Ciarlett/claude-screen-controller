@@ -1,0 +1,324 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 Ciarlett
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude Screen Controller</title>
+<meta name="description" content="App Android gratuita e open source: Claude legge lo schermo, tocca, scrive e apre le app al posto tuo, tramite MCP.">
+<meta property="og:title" content="Claude Screen Controller">
+<meta property="og:description" content="Claude usa il tuo telefono Android. Gratis e open source.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0706">
+<link rel="icon" href="docs/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--o:#FF6B35;--d:#C93F0C;--p:#FFB593;--k:#0B0706;--k2:#1B1310;--w:#fff;--l:#F8F3F0;--m:#6A5B54;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--w);font:500 18px/1.5 Geist,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(50px,8.6vw,124px)}
+h2{font-size:clamp(42px,6.6vw,92px)}
+h3{font-size:clamp(24px,2.3vw,32px);font-weight:650;letter-spacing:-.028em;line-height:1.1}
+:focus-visible{outline:3px solid var(--o);outline-offset:4px;border-radius:8px}
+.b{padding:clamp(88px,12vw,180px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:clamp(19px,1.9vw,25px);line-height:1.42;letter-spacing:-.012em;max-width:33em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--o);color:var(--k);font-weight:650;font-size:18px;text-decoration:none;transition:transform .35s var(--e),background .2s}
+.btn:hover{transform:scale(1.035);background:#FF8456}.btn:active{transform:scale(.97)}
+.btn.g{background:rgba(255,255,255,.12);color:#fff}.btn.g:hover{background:rgba(255,255,255,.2)}
+.btn.k{background:var(--k);color:#fff}.btn.k:hover{background:#2A1B15}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+nav{position:fixed;z-index:20;inset:0 0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(11,7,6,.9);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);font-size:15px}
+nav a{text-decoration:none}nav .lg{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}nav .lo{width:28px;height:28px;border-radius:8px;flex:none}
+nav div{display:flex;align-items:center;gap:26px}nav div a:not(.btn){color:#D9CBC4;padding:10px 0}nav div a:hover{color:#fff}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+
+/* palco */
+#stage{height:680vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1500px}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:absolute;inset:0;z-index:3;padding:clamp(96px,14svh,150px) max(5vw,20px) 0;text-align:center;will-change:transform,opacity}
+.hero .lead{margin:22px auto 0;color:#F1DED5;max-width:29em}
+.hero .cta{justify-content:center;margin-top:28px}
+.sm{font-size:15px;color:#D9C2B7;margin-top:16px}
+#ios{display:none;margin:14px auto 0;font-size:15px;max-width:30em;color:var(--p)}
+.cap{position:absolute;z-index:3;left:max(7vw,calc(50vw - 560px));top:50%;width:min(43vw,540px);opacity:0;will-change:transform,opacity;pointer-events:none}
+.cap h2{font-size:clamp(46px,6.4vw,96px)}
+.cap p{margin-top:20px;color:#E9D5CB}
+.dots{position:absolute;z-index:3;right:max(2.4vw,14px);top:50%;transform:translateY(-50%);display:grid;gap:10px;opacity:0;transition:opacity .4s}
+.dots i{width:6px;height:22px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden;display:block}.dots b{display:block;height:100%;background:var(--o);transform-origin:top;transform:scaleY(0)}
+
+/* telefono, tutto in em */
+.dev{position:absolute;z-index:2;left:50%;top:50%;width:20.4em;height:42em;margin:-21em 0 0 -10.2em;font-size:calc(min(80svh,720px)/42);will-change:transform;transform-style:preserve-3d}
+.halo{position:absolute;inset:-5em;border-radius:9em;background:radial-gradient(closest-side,rgba(255,107,53,.55),rgba(255,107,53,0));pointer-events:none}
+.bz{position:absolute;inset:0;border-radius:3.3em;background:linear-gradient(135deg,#5B4A43,#1A1210 22%,#0D0807 70%,#4A3A33);box-shadow:0 3em 5em rgba(0,0,0,.55),inset 0 0 0 .08em rgba(255,255,255,.25)}
+.sc{position:absolute;inset:.55em;border-radius:2.8em;overflow:hidden;background:#120C0A;color:#fff}
+.ring{position:absolute;inset:.55em;border-radius:2.8em;padding:.2em;background:conic-gradient(from var(--a),#FF6B35,#FFD9C7,#FF6B35,#C93F0C,#FF6B35);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:sp 5s linear infinite}
+.ring2{position:absolute;inset:.55em;border-radius:2.8em;box-shadow:inset 0 0 1.8em rgba(255,107,53,.75);pointer-events:none}
+@keyframes sp{to{--a:360deg}}
+.cam{position:absolute;z-index:9;top:1.25em;left:50%;width:.85em;height:.85em;margin-left:-.42em;border-radius:50%;background:#000}
+.v{position:absolute;inset:0;padding:3.4em 1.3em 1.3em;will-change:opacity,transform}
+.v>*,.v span{line-height:1.35}
+.bub{background:var(--o);color:var(--k);border-radius:1.4em 1.4em .35em 1.4em;padding:.85em 1.1em;margin-left:2em;font-weight:600}
+.rsp{margin-top:1.3em;display:flex;gap:.6em;align-items:center;color:#D9C2B7}
+.rsp i{width:.5em;height:.5em;border-radius:50%;background:var(--o);animation:bl 1.2s infinite}.rsp i:nth-child(2){animation-delay:.15s}.rsp i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.home{background:linear-gradient(170deg,#3A1608,#C93F0C 55%,#FFB593)}
+.clk{font-size:3.7em;font-weight:600;letter-spacing:-.05em;text-align:center;line-height:1!important;margin-top:.35em}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5em .9em;margin-top:9.6em}
+.ap{text-align:center;position:relative}.ap b{display:grid;place-items:center;aspect-ratio:1;border-radius:1em;background:rgba(255,255,255,.93);color:var(--d)}.ap svg{width:58%;height:58%}.ap span{font-size:.72em;display:block;margin-top:.4em}
+.ap::after{content:"";position:absolute;inset:-.35em;border:.14em solid #fff;border-radius:1.2em;opacity:var(--box,0);transform:scale(calc(1.25 - .25*var(--box,0)))}
+.scan{position:absolute;left:0;right:0;height:7em;top:-7em;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.5));border-bottom:.12em solid #fff}
+.tap{position:absolute;width:3.4em;height:3.4em;margin:-1.7em;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 .14em #fff;opacity:0}
+.map{padding:0;background:#FFF6F1;color:var(--k);transform-origin:14.5% 57%}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.srch{position:absolute;top:3.1em;left:1.1em;right:1.1em;background:#fff;border-radius:1.6em;padding:.8em 1.1em;box-shadow:0 .5em 1.4em rgba(80,30,10,.2);font-weight:600;min-height:3em}
+.srch s{display:inline-block;width:.12em;height:1.1em;vertical-align:-.18em;background:var(--o);margin-left:.1em;animation:cu 1s steps(2) infinite}@keyframes cu{50%{opacity:0}}
+.arr{position:absolute;left:1em;right:1em;bottom:1.2em;background:var(--k);color:#fff;border-radius:1.8em;padding:1.1em 1.2em;display:flex;align-items:center;gap:.9em;font-weight:600}
+.arr b{width:2.3em;height:2.3em;border-radius:50%;background:var(--o);color:var(--k);display:grid;place-items:center;flex:none}.arr svg{width:58%}
+
+.say{background:var(--k)}
+#words{font-size:clamp(36px,6vw,86px);font-weight:700;letter-spacing:-.042em;line-height:1.04;max-width:13.5em;margin:auto}
+#words span{transition:opacity .25s}
+
+/* griglia */
+.wh{background:var(--l);color:var(--k)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,72px)}
+.c{grid-column:span 2;border-radius:32px;padding:clamp(24px,2.6vw,36px);background:#fff;min-height:400px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.c.x{grid-column:span 4}.c p{margin-top:10px;color:var(--m);max-width:30em}
+.c.or{background:var(--o)}.c.or p{color:#3A1608}.c.bk{background:var(--k);color:#fff}.c.bk p{color:#D0BDB4}
+.art{margin-top:auto;padding-top:28px}
+.num{font-size:clamp(130px,15vw,210px);line-height:.8;font-weight:750;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.run{display:grid;gap:9px}.run li{height:46px;border-radius:14px;background:var(--l);display:flex;align-items:center;padding:0 16px;font-size:16px;font-weight:600;position:relative;overflow:hidden}
+.run li::before{content:"";position:absolute;inset:0;background:var(--o);transform-origin:left;animation:fill 6s infinite var(--e) both;animation-delay:calc(var(--n)*.65s)}
+.run li span{position:relative}@keyframes fill{0%{transform:scaleX(0)}10%,82%{transform:scaleX(1);opacity:1}92%,100%{transform:scaleX(1);opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two b{height:58px;border-radius:16px;background:var(--l);display:grid;place-items:center;box-shadow:inset 0 0 0 2.5px var(--o);animation:pu 2.4s infinite ease-in-out}.two b+b{animation-delay:.2s}@keyframes pu{50%{box-shadow:inset 0 0 0 2.5px var(--p)}}
+.stop{margin-top:10px;border-radius:16px;background:var(--k);color:#fff;padding:14px 18px;font-size:16px}
+.gl{height:190px;border-radius:30px 30px 0 0;margin-bottom:-60px;padding:4px;background:conic-gradient(from var(--a) at 50% 60%,#FF6B35,#FFE3D6,#FF6B35,#7A2405,#FF6B35);animation:sp 4s linear infinite;box-shadow:0 0 60px rgba(255,107,53,.5)}.gl::before{content:"";display:block;height:100%;border-radius:27px 27px 0 0;background:var(--k)}
+.flow{width:100%;height:auto;display:block}
+
+/* numero */
+.ok{background:#fff;color:var(--k);text-align:center}
+.big{font-size:clamp(190px,37vw,560px);font-weight:780;letter-spacing:-.075em;line-height:.8;color:var(--o);margin:clamp(40px,6vw,80px) 0;font-variant-numeric:tabular-nums}
+.ok .lead{margin:22px auto 0;color:var(--m)}
+.risk{background:var(--k)}
+.ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px);margin-top:clamp(36px,5vw,64px)}
+.ls h3{color:var(--o);padding-bottom:18px}.ls li{border-top:1px solid #3A2C26;padding:18px 0;color:#EADBD3}
+
+/* passi */
+.st{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,20px,calc(50vw - 590px)) 20px;margin-top:clamp(36px,5vw,64px);scrollbar-width:none}.st::-webkit-scrollbar{display:none}
+.st li{flex:0 0 min(80vw,370px);scroll-snap-align:center;border-radius:32px;background:#fff;padding:32px;min-height:390px;display:flex;flex-direction:column}
+.st b{font-size:130px;line-height:.8;letter-spacing:-.07em;font-weight:750;color:var(--o);margin-bottom:auto}.st p{color:var(--m);margin-top:10px}
+details{border-top:1px solid #DCCFC8;padding:6px 0}details:last-child{border-bottom:1px solid #DCCFC8}
+summary{cursor:pointer;padding:18px 0;font-size:21px;font-weight:650;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--d);font-size:28px;line-height:1;transition:transform .3s var(--e)}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--m);padding-bottom:20px;max-width:44em}
+
+.end{position:relative;overflow:hidden;background:var(--o);color:var(--k);text-align:center;min-height:92svh;display:grid;place-items:center}
+.end canvas{position:absolute;inset:0;width:100%;height:100%}.end .in{position:relative}.end .cta{justify-content:center;margin-top:36px}
+.end h2{font-size:clamp(54px,10vw,150px)}.sha{font-size:14px;margin:28px auto 0;max-width:60ch;overflow-wrap:anywhere}
+.end .g{background:rgba(11,7,6,.12);color:var(--k)}.end .g:hover{background:rgba(11,7,6,.2)}
+footer{padding:36px max(5vw,20px) calc(36px + env(safe-area-inset-bottom,0px));color:#BDA99F;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px}footer p{max-width:58ch}footer div div{display:flex;flex-wrap:wrap;gap:22px}
+
+.js .rv{opacity:0;transform:translateY(44px) scale(.985);transition:opacity .9s var(--e),transform 1.1s var(--e);transition-delay:calc(var(--i,0)*80ms)}.js .rv.on{opacity:1;transform:none}
+@media(max-width:860px){
+ .hero{padding-top:92px}
+ .dev{font-size:calc(min(66svh,640px)/42)}
+ .cap{left:20px;right:34px;width:auto;top:78px}.cap h2{font-size:clamp(44px,12.5vw,72px)}.cap p{margin-top:10px;font-size:18px;line-height:1.35}
+ .c,.c.x{grid-column:span 6;min-height:350px}.ls{grid-template-columns:minmax(0,1fr);gap:48px}
+}
+@media(max-width:620px){.flow g g circle{r:94px}.flow text{font-size:41px}nav div a:not(.btn){display:none}nav .lg{font-size:15px}.hero .btn{min-height:52px;padding:0 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html:not(.js) #stage,html:not(.js) .pin{height:auto;min-height:100svh}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<nav aria-label="Principale"><a class="lg" href="#stage"><svg class="lo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CF6A43"/><stop offset="1" stop-color="#A8431F"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#g)"/><g fill="none" stroke="#FAF8F3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M168 92V64a18 18 0 0 0-18-18H84a18 18 0 0 0-18 18v128a18 18 0 0 0 18 18h28"/><path d="M106 70h22"/><path fill="#FAF8F3" d="M126 124l72 30-31 12-12 31z"/></g></svg>Claude Screen Controller</a><div><a href="#cosa">Cosa fa</a><a href="#sicurezza">Sicurezza</a><a href="#come">Come si usa</a><a href="https://github.com/Ciarlett/claude-screen-controller">GitHub</a><a class="btn dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk">Scarica</a></div></nav>
+
+<header id="stage"><div class="pin">
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="hero" id="hero">
+  <h1>Claude usa il tuo telefono.</h1>
+  <p class="lead">Tu chiedi, lui tocca, scrive e apre le app.</p>
+  <div class="cta"><a class="btn dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk">Scarica per Android</a><a class="btn g" href="https://github.com/Ciarlett/claude-screen-controller">Guarda il codice</a></div>
+  <p class="sm">Gratis e open source · <span id="ver">Versione 2.1 · 34 MB</span></p>
+  <p id="ios">Sei su iPhone: l'app funziona solo su Android. Apri questa pagina dal telefono Android per installarla.</p>
+ </div>
+ <div class="dev" id="dev" aria-hidden="true">
+  <div class="halo"></div><div class="bz"></div>
+  <div class="sc">
+   <div class="v" id="v0"><p class="bub">Apri le mappe e cerca la strada per casa</p><p class="rsp"><i></i><i></i><i></i> Ci penso io</p></div>
+   <div class="v home" id="v1"><p class="clk">9:41</p><div class="gr" id="gr"></div><div class="scan" id="scan"></div><div class="tap" id="tap"></div></div>
+   <div class="v map" id="v2">
+    <svg class="m" viewBox="0 0 193 409" preserveAspectRatio="xMidYMid slice"><path fill="#FFE3D6" d="M0 0h193v409H0z"/><g fill="#FFF6F1"><path d="M-9 92 62 74l19 70-90 22zM76 70l70-18 20 72-71 17zM-9 180l93-23 23 85-116 28zM99 153l72-18 24 86-73 18zM160 48l50-12v70l-32 8zM-9 284l120-29 21 77-141 34zM126 251l80-20v78l-59 14zM-9 380l145-35 20 76H-9zM151 335l60-15v100h-37z"/></g><path fill="#FFB593" d="M-9 180l93-23 11 40-104 26z"/><path id="rt" d="M30 330 122 307 97 215 170 197 150 122" fill="none" stroke="#FF6B35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle cx="30" cy="330" r="8" fill="#0B0706" stroke="#fff" stroke-width="3.5"/><g id="pn"><path d="M150 124c-11-13-15-19-15-27a15 15 0 0 1 30 0c0 8-4 14-15 27z" fill="#C93F0C"/><circle cx="150" cy="97" r="5.5" fill="#fff"/></g></svg>
+    <p class="srch"><span id="ty"></span><s></s></p>
+    <div class="arr" id="arr"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></b>Percorso avviato</div>
+   </div>
+  </div>
+  <div class="ring2"></div><div class="ring"></div><div class="cam"></div>
+ </div>
+ <div class="cap"><h2>Legge.</h2><p class="lead">Vede ogni pulsante e ogni testo sullo schermo, come lo vedi tu.</p></div>
+ <div class="cap"><h2>Tocca.</h2><p class="lead">Trova l'icona giusta e apre l'app.</p></div>
+ <div class="cap"><h2>Scrive.</h2><p class="lead">Compila la ricerca lettera per lettera.</p></div>
+ <div class="cap"><h2>Fatto.</h2><p class="lead">Tu hai chiesto una cosa sola. Al resto ha pensato lui.</p></div>
+ <div class="dots" id="dots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</div></header>
+
+<main>
+<section class="b say"><p id="words">Il server gira dentro il telefono. Niente computer acceso, niente cavi. Lo accendi tu, lo approvi tu, lo spegni tu.</p></section>
+
+<section class="b wh" id="cosa"><div class="in">
+ <h2 class="rv">Piccola app.<br>Mani dappertutto.</h2>
+ <div class="bento">
+  <article class="c x rv"><h3>Più passi, una richiesta</h3><p>Claude mette in fila le azioni e il telefono le esegue tutte di seguito, senza aspettare ogni volta.</p><ul class="run art" id="run"></ul></article>
+  <article class="c or rv" style="--i:1"><h3>Strumenti pronti</h3><p>Schermo, app, notifiche, torcia, calendario, contatti, file.</p><div class="num art" id="n29">29</div></article>
+  <article class="c bk rv"><h3>Si vede sempre</h3><p>Mentre Claude lavora, un bagliore scorre lungo i bordi dello schermo.</p><div class="gl art" style="padding-top:4px;margin-top:auto"></div></article>
+  <article class="c rv" style="--i:1"><h3>Non tira a indovinare</h3><p>Se due pulsanti hanno lo stesso nome, si ferma e chiede quale.</p><div class="art"><div class="two"><b>Invia</b><b>Invia</b></div><p class="stop" style="color:#fff">Ne vedo due. Quale tocco?</p></div></article>
+  <article class="c rv" style="--i:2"><h3>Aperta a tutti</h3><p>Codice libero con licenza AGPL-3.0. Leggilo, cambialo, miglioralo.</p><div class="art"><a class="btn k" href="https://github.com/Ciarlett/claude-screen-controller">Apri GitHub</a></div></article>
+  <article class="c bk rv" style="grid-column:1/-1;min-height:0"><h3>Si collega con MCP</h3><p>La richiesta parte da Claude, passa da un tunnel cifrato e arriva al telefono.</p>
+   <svg class="flow art" viewBox="0 0 1000 210" role="img" aria-label="Da Claude al tunnel, dal tunnel al telefono"><defs><path id="fl" d="M110 105C260 -10 360 220 500 105S740 -10 890 105"/></defs><use href="#fl" fill="none" stroke="#3A2C26" stroke-width="5"/><g fill="#FF6B35" id="mv"></g><g font-family="Geist,sans-serif" font-weight="650" font-size="25" text-anchor="middle"><g><circle cx="110" cy="105" r="64" fill="#FF6B35"/><text x="110" y="113" fill="#0B0706">Claude</text></g><g><circle cx="500" cy="105" r="64" fill="#1B1310" stroke="#FF6B35" stroke-width="3"/><text x="500" y="113" fill="#fff">Tunnel</text></g><g><circle cx="890" cy="105" r="64" fill="#fff"/><text x="890" y="113" fill="#0B0706">Telefono</text></g></g></svg></article>
+ </div>
+</div></section>
+
+<section class="b ok" id="sicurezza"><div class="in">
+ <h2 class="rv">Stesso numero,<br>o non entra nessuno.</h2>
+ <p class="big" id="big">47</p>
+ <p class="lead rv">La pagina di Claude e l'app mostrano un numero. Se coincidono approvi, altrimenti rifiuti. Puoi revocare l'accesso quando vuoi.</p>
+</div></section>
+
+<section class="b risk"><div class="in">
+ <h2 class="rv">Tanto potere.<br>Usalo con la testa.</h2>
+ <div class="ls">
+  <div class="rv"><h3>Cosa ti protegge</h3><ul>
+   <li>Spegni è sempre nelle notifiche e ferma subito tutto.</li>
+   <li>Le app di banche, pagamenti e password riconosciute dal nome sono bloccate.</li>
+   <li>SMS, chiamate e file da sovrascrivere chiedono conferma sul telefono.</li>
+   <li>I campi password sono nascosti.</li></ul></div>
+  <div class="rv" style="--i:1"><h3>Cosa devi sapere</h3><ul>
+   <li>È sperimentale, provata su un solo telefono. Claude può sbagliare: guarda cosa fa.</li>
+   <li>Ciò che legge arriva a Claude e passa dal tunnel di Cloudflare o di ngrok.</li>
+   <li>Messaggi e pagine web possono contenere testi scritti per ingannare un'IA.</li>
+   <li>L'elenco delle app bloccate non è completo: controllalo tu.</li>
+   <li>I messaggi inviati toccando altre app, come WhatsApp, non chiedono conferma. I codici usa e getta si possono vedere negli screenshot.</li>
+   <li>Alcune app vietano l'uso automatico e possono bloccare il tuo account.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="wh" id="come" style="padding-block:clamp(88px,12vw,180px)">
+ <div style="padding-inline:max(5vw,20px)"><div class="in"><h2 class="rv">Quattro passi<br>e parte.</h2></div></div>
+ <ol class="st" tabindex="0" aria-label="Passi per iniziare">
+  <li><b>1</b><h3>Installa l'APK</h3><p>Serve Android 11 o più recente, a 64 bit. Play Protect può mostrare un avviso, perché i permessi sono molto forti.</p></li>
+  <li><b>2</b><h3>Premi Accendi</h3><p>Completa le voci in "Da completare" e sei pronto.</p></li>
+  <li><b>3</b><h3>Copia l'indirizzo</h3><p>Aggiungilo su claude.ai come connettore personalizzato.</p></li>
+  <li><b>4</b><h3>Approva</h3><p>Solo se il numero è lo stesso. Poi chiedi quello che vuoi.</p></li>
+ </ol>
+ <div style="padding:clamp(40px,5vw,72px) max(5vw,20px) 0"><div class="in">
+  <details><summary>"Controllo dello schermo" è grigio</summary><p>Vai in Impostazioni → App → Claude Screen Controller → ⋮ → Consenti impostazioni con limitazioni. Poi torna nell'app e riprova.</p></details>
+  <details><summary>L'indirizzo cambia ogni volta</summary><p>Quello temporaneo cambia se l'app si chiude o il telefono si riavvia. In Indirizzo scegli Fisso e incolla la chiave di un account ngrok gratuito.</p></details>
+ </div></div>
+</section>
+
+<section class="b end"><canvas id="fx2" aria-hidden="true"></canvas><div class="in">
+ <h2 class="rv">Mettilo<br>alla prova.</h2>
+ <div class="cta"><a class="btn k dl" href="https://github.com/Ciarlett/claude-screen-controller/releases/download/v2.1/Claude-Screen-Controller-2.1.apk">Scarica l'APK</a><a class="btn g" href="https://github.com/Ciarlett/claude-screen-controller/issues">Segnala un problema</a></div>
+ <p class="sha">SHA-256 del file: <span id="sha">e5d16c1e8cb8c4c6db4185d77e075b8c17f1845fbfe1bd89d2342c3044810aa6</span></p>
+</div></section>
+</main>
+
+<footer><div class="in"><p>Progetto personale e indipendente. Non è un'app di Anthropic, che non l'ha approvata né sponsorizzata. "Claude" è un marchio di Anthropic.</p>
+<div><a href="https://github.com/Ciarlett/claude-screen-controller/blob/main/LICENSE">Licenza AGPL-3.0</a><a href="https://github.com/Ciarlett/claude-screen-controller/blob/main/README.en.md">English</a><a href="https://github.com/Ciarlett/claude-screen-controller/blob/main/SECURITY.md">Sicurezza</a></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ea=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+
+const ico=[['<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>','Mappe'],['<path d="M4 5h16v11H9l-5 4z"/>','Messaggi'],['<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.200"/>','Foto'],['<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>','Musica'],['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>','Agenda'],['<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>','Orologio'],['<path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/>','File'],['<circle cx="12" cy="9" r="4"/><path d="M4 20c1-4 4-5 8-5s7 1 8 5"/>','Contatti']];
+$('gr').innerHTML=ico.map(([d,t])=>`<div class="ap"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></b><span>${t}</span></div>`).join('');
+$('run').innerHTML=['Apri Mappe','Tocca "Cerca"','Scrivi "casa"','Avvia il percorso'].map((t,n)=>`<li style="--n:${n}"><span>${t}</span></li>`).join('');
+$('mv').innerHTML=calm?'':[0,1,2,3,4].map(n=>`<circle r="9"><animateMotion dur="5s" begin="-${n}s" repeatCount="indefinite"><mpath href="#fl"/></animateMotion></circle>`).join('');
+$('words').innerHTML=$('words').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+
+/* fluido */
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;uniform vec2 r;uniform float t,q,m;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float f(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.02+7.3;a*=.5;}return v;}
+void main(){vec2 u=gl_FragCoord.xy/r,p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);
+vec2 w=vec2(f(p*1.1+t*.07+q),f(p*1.1-t*.06+4.));vec2 z=vec2(f(p*1.3+2.6*w+t*.05),f(p*1.3+2.2*w-t*.04+9.));
+float s=f(p*1.2+2.4*z);float l=smoothstep(.32,.78,s+.16*z.x);
+vec3 k=vec3(.043,.027,.024),d=vec3(.60,.17,.03),o=vec3(1.,.42,.208),c=vec3(1.,.74,.60);
+vec3 dark=mix(k,d,smoothstep(.12,.55,l));dark=mix(dark,o,smoothstep(.5,.9,l));dark=mix(dark,c,smoothstep(.93,1.,l)*.5);
+float g=smoothstep(.95,.05,u.y)*mix(1.,.62,cl0(q))+.0;dark=mix(k,dark,g*.95);
+vec3 lig=mix(vec3(1.,.36,.13),o,smoothstep(.1,.5,l));lig=mix(lig,c,smoothstep(.45,1.,l)*.75);
+gl_FragColor=vec4(mix(dark,lig,m),1.);}`.replace('cl0(q)','clamp(q*2.,0.,1.)');
+const fluid=(cv,m)=>{const g=cv.getContext('webgl',{antialias:false,powerPreference:'low-power'});if(!g)return()=>{};
+ const P=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(x));return()=>{};}g.attachShader(P,x);}
+ g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(P,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+ const U=n=>g.getUniformLocation(P,n),ur=U('r'),ut=U('t'),uq=U('q');g.uniform1f(U('m'),m);
+ return(t,q)=>{const k=Math.min(.5,520/Math.max(cv.clientWidth,cv.clientHeight,1)),w=Math.max(2,cv.clientWidth*k|0),h=Math.max(2,cv.clientHeight*k|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;g.viewport(0,0,w,h);}g.uniform2f(ur,w,h);g.uniform1f(ut,t);g.uniform1f(uq,q);g.drawArrays(g.TRIANGLES,0,3);};};
+const d1=fluid($('fx'),0),d2=fluid($('fx2'),1);
+
+/* scena legata allo scorrimento */
+const stage=$('stage'),dev=$('dev'),hero=$('hero'),caps=all('.cap'),aps=all('.ap'),bars=all('.dots b'),words=all('#words span'),big=$('big');
+const C=[[.2,.4],[.4,.58],[.58,.76],[.76,1]],TXT='casa';
+let last=-1;
+const scene=p=>{
+ const H=innerHeight,W=innerWidth,nar=W<=860,t=ea(seg(p,.02,.17));
+ hero.style.opacity=1-seg(p,.03,.11);hero.style.transform=`translateY(${-90*seg(p,.02,.13)}px)`;hero.style.visibility=p>.12?'hidden':'visible';
+ const sway=calm?0:Math.sin(p*9)*7*t;
+ dev.style.transform=`translate3d(${nar?0:mix(0,W*.21,t)}px,${mix(H*(nar?.55:.6),H*(nar?.15:.035),t)}px,0) rotateX(${calm?0:mix(50,0,t)}deg) rotateY(${nar?sway*.6:mix(0,-9,t)+sway}deg) scale(${mix(1.16,1,t)})`;
+ $('v0').style.opacity=1-seg(p,.17,.21);
+ const h=ea(seg(p,.17,.22));$('v1').style.opacity=h;$('v1').style.transform=`scale(${mix(1.15,1,h)})`;
+ const s=seg(p,.23,.36);$('scan').style.transform=`translateY(${s*52}em)`;$('scan').style.opacity=s>0&&s<1?1:0;
+ aps.forEach((e,i)=>{const on=ea(seg(s,.5+(i>3?.14:0)+i%4*.02,.62+(i>3?.14:0)+i%4*.02)),off=i?seg(p,.4,.43):seg(p,.5,.53);e.style.setProperty('--box',on*(1-off));});
+ const a=aps[0].firstChild,T=$('tap'),k=seg(p,.43,.5);
+ T.style.left=mix(15,a.offsetParent.offsetLeft/parseFloat(getComputedStyle(dev).fontSize)+a.offsetWidth/2/parseFloat(getComputedStyle(dev).fontSize),ea(k))+'em';
+ T.style.top=mix(36,a.offsetParent.offsetTop/parseFloat(getComputedStyle(dev).fontSize)+a.offsetHeight/2/parseFloat(getComputedStyle(dev).fontSize),ea(k))+'em';
+ T.style.opacity=seg(p,.42,.44)*(1-seg(p,.53,.55));T.style.transform=`scale(${1-.4*Math.sin(Math.PI*seg(p,.49,.53))})`;
+ const o=ea(seg(p,.52,.58));$('v2').style.opacity=cl(o*3);$('v2').style.transform=`scale(${mix(.16,1,o)})`;$('v2').style.borderRadius=mix(9,0,o)+'em';
+ const c=Math.round(seg(p,.62,.73)*TXT.length);$('ty').textContent=TXT.slice(0,c)||'';
+ $('rt').style.strokeDashoffset=1-ea(seg(p,.78,.92));const pn=ea(seg(p,.74,.79));$('pn').style.opacity=pn;$('pn').style.transform=`translateY(${-26*(1-pn)}px)`;
+ const f=ea(seg(p,.9,.95));$('arr').style.opacity=f;$('arr').style.transform=`translateY(${(1-f)*4}em)`;
+ caps.forEach((e,i)=>{const[x,y]=C[i],n=ea(seg(p,x-.01,x+.035)),u=i<3?ea(seg(p,y-.035,y-.005)):0;e.style.opacity=n*(1-u);e.style.transform=`translateY(calc(${nar?'0px':'-50%'} + ${50*(1-n)-50*u}px))`;bars[i].style.transform=`scaleY(${seg(p,x,y)})`;});
+ $('dots').style.opacity=p>.18?1:0;
+};
+let cur=0,vis1=true,vis2=false;
+const prog=()=>{const r=stage.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight));};
+const tick=ms=>{
+ const go=prog();cur=calm?go:cur+(go-cur)*.14;if(Math.abs(go-cur)<.0004)cur=go;
+ if(cur!==last){scene(cur);last=cur;}
+ if(vis1)d1(calm?8:ms/1000+8,cur);if(vis2)d2(calm?8:ms/1000,0);
+ const w=words[0].parentNode.getBoundingClientRect(),q=seg(innerHeight*.86-w.top,0,w.height+innerHeight*.28);if(w.bottom>-50&&w.top<innerHeight+50)words.forEach((e,i)=>e.style.opacity=mix(.16,1,seg(q*words.length,i-1,i+1)));
+ const b=big.getBoundingClientRect();if(b.bottom>-80&&b.top<innerHeight+80){const z=ea(seg(innerHeight-b.top,0,innerHeight*.62));big.style.transform=`scale(${mix(.55,1,z)})`;big.textContent=z>=1?'47':String(10+Math.floor((47*7+z*890)%89)).padStart(2,'0');}
+ requestAnimationFrame(tick);
+};
+addEventListener('resize',()=>last=-1);
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===stage)vis1=e.isIntersecting;else vis2=e.isIntersecting;}));seen.observe(stage);seen.observe($('fx2'));
+const rev=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');rev.unobserve(e.target);
+ const n=e.target.querySelector('#n29');if(n&&!calm){const s=performance.now(),g=t=>{const k=cl((t-s)/1300);n.textContent=Math.round(29*(1-(1-k)**4));if(k<1)requestAnimationFrame(g);};requestAnimationFrame(g);}}),{threshold:.15});all('.rv').forEach(e=>rev.observe(e));
+requestAnimationFrame(tick);
+
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))$('ios').style.display='block';
+fetch('https://api.github.com/repos/Ciarlett/claude-screen-controller/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(r=>{
+ const a=(r.assets||[]).find(x=>x.name.endsWith('.apk'));if(!a||!a.browser_download_url.startsWith('https://github.com/Ciarlett/'))return;
+ all('.dl').forEach(e=>e.href=a.browser_download_url);$('ver').textContent=`Versione ${r.tag_name.replace(/^v/,'')} · ${Math.round(a.size/1e6)} MB`;if(a.digest)$('sha').textContent=a.digest.replace('sha256:','');
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

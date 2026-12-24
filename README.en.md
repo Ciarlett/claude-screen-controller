@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/copertina.svg" alt="Claude Screen Controller: Claude finds the way home in the phone's maps app, one step at a time" width="100%"></p>
 
-<p align="center"><a href="https://github.com/Ciarlett/claude-screen-controller/releases"><b>Download</b></a> · <a href="README.md">Italiano</a></p>
+<p align="center"><a href="https://ciarlett.github.io/claude-screen-controller/"><b>Website</b></a> · <a href="https://github.com/Ciarlett/claude-screen-controller/releases"><b>Download</b></a> · <a href="README.md">Italiano</a></p>
 
 An Android app that lets Claude use your phone: it reads the screen, taps, types and opens apps. The MCP server runs inside the phone, and only works while you have it switched on. The app itself is in Italian.
 

@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ciarlett.github.io/claude-screen-controller/"><b>Sito</b></a> ·
   <a href="https://github.com/Ciarlett/claude-screen-controller/releases"><b>Scarica l'app</b></a> ·
   <a href="#come-si-usa">Come si usa</a> ·
   <a href="#protezioni">Protezioni</a> ·
