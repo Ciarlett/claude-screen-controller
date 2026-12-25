@@ -19,6 +19,8 @@ Chiedi a Claude "apri le mappe e cerca la strada per casa" e lui lo fa: legge lo
 > [!NOTE]
 > Progetto personale e indipendente. Non è un'app di Anthropic, che non l'ha approvata né sponsorizzata. "Claude" è un marchio di Anthropic.
 
+**Sito e download: [ciarlett.github.io/claude-screen-controller](https://ciarlett.github.io/claude-screen-controller/)**
+
 ![Schermata principale, approvazione con numero ed elenco dei permessi](docs/schermate.svg)
 
 ## Prima di installarla

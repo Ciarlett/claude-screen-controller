@@ -7,6 +7,8 @@ An Android app that lets Claude use your phone: it reads the screen, taps, types
 > [!NOTE]
 > Independent personal project. Not made, endorsed or sponsored by Anthropic. "Claude" is a trademark of Anthropic.
 
+**Website and download: [ciarlett.github.io/claude-screen-controller](https://ciarlett.github.io/claude-screen-controller/)**
+
 > [!WARNING]
 > This gives an AI broad control of your phone. It is experimental and has been tested on a single device. Claude can make mistakes, and text on screen can try to trick it.
 
